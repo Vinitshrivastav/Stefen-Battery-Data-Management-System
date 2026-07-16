@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stefen Electric</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="login-screen">
+      <div class="login-card">
+        <div class="login-brand">
+          <img src="/stefen-logo.png" alt="Stefen Electric" width="220" height="48" />
+          <h1>Stefen Electric</h1>
+          <p>sign in to continue</p>
+        </div>
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="login-user">Username</label>
+            <input id="login-user" name="username" type="text" autocomplete="username" required />
+          </div>
+          <div class="field">
+            <label for="login-pass">Password</label>
+            <input id="login-pass" name="password" type="password" autocomplete="current-password" required />
+          </div>
+          <button type="submit" class="btn btn-primary">Sign in</button>
+          <div class="login-error" id="login-error" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+
+    <div id="app" class="app-root">
+      <aside class="sidebar">
+        <div class="sidebar-inner">
+          <div class="sidebar-logo">
+            <img src="/stefen-logo.png" alt="Stefen Electric" id="sidebar-logo-img" width="200" height="36" />
+          </div>
+          <nav class="nav-scroll" id="main-nav">
+            <a href="#dashboard" class="nav-item" data-section="dashboard">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+              <span class="nav-label">Dashboard</span>
+            </a>
+            <a href="#reports" class="nav-item" data-section="reports">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+              <span class="nav-label">Reports</span>
+            </a>
+            <a href="#grading" class="nav-item" data-section="grading">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              <span class="nav-label">Grading</span>
+            </a>
+            <a href="#pack-assembly" class="nav-item" data-section="pack-assembly">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05"/><path d="M12 22.08V12"/></svg>
+              <span class="nav-label">Pack Assembly</span>
+            </a>
+            <a href="#pack-testing" class="nav-item" data-section="pack-testing">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M9 2v6l-4 8h14l-4-8V2"/><path d="M12 10v4"/></svg>
+              <span class="nav-label">Pack Testing</span>
+            </a>
+            <a href="#analytics" class="nav-item" data-section="analytics">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+              <span class="nav-label">Analytics</span>
+            </a>
+            <a href="#agent-control" class="nav-item" data-section="agent-control">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h.01"/><path d="M15 9h.01"/><path d="M9 15h6"/></svg>
+              <span class="nav-label">Agent Control</span>
+            </a>
+            <a href="#system-settings" class="nav-item" data-section="system-settings">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+              <span class="nav-label">System Settings</span>
+            </a>
+            <a href="#users" class="nav-item active" data-section="users">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span class="nav-label">User</span>
+            </a>
+          </nav>
+          <div class="sidebar-footer">
+            <span><strong>Stefen Electric</strong><br /></span>
+          </div>
+        </div>
+      </aside>
+
+      <div class="main-wrap">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button type="button" class="icon-btn" id="toggle-sidebar" title="Collapse sidebar" aria-label="Toggle sidebar">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 18l-6-6 6-6M18 6l-6 6 6 6"/></svg>
+            </button>
+          </div>
+          <div class="topbar-right">
+            <button type="button" class="icon-btn" id="toggle-theme" title="Toggle theme" aria-label="Toggle dark mode">
+              <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+            <div class="user-pill">
+              <span id="display-name">Admin</span>
+              <div class="avatar" id="avatar-initials">AD</div>
+            </div>
+            <button type="button" class="btn btn-ghost" id="logout-btn">Log out</button>
+          </div>
+        </header>
+
+        <main class="content">
+          <div id="section-dashboard" class="section section-hidden">
+            <h1 class="page-title">Operations Dashboard</h1>
+            <div class="panel dashboard-grid" id="dashboard-summary"></div>
+            <div class="panel dashboard-recent-panel">
+              <div class="dashboard-panel-header">
+                <div>
+                  <h2 class="dashboard-panel-title">Recent Reports</h2>
+                  <p class="dashboard-panel-subtitle">Latest battery reports from the system.</p>
+                </div>
+                <button type="button" id="dashboard-refresh" class="btn btn-save">Refresh</button>
+              </div>
+              <div class="table-wrap">
+                <table class="data">
+                  <thead>
+                    <tr>
+                      <th>Battery Serial</th>
+                      <th>Company</th>
+                      <th>Battery Spec</th>
+                      <th>Capacity (Ah)</th>
+                      <th>Tested At</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashboard-recent-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div id="section-reports" class="section section-hidden">
+            <h1 class="page-title">Reports</h1>
+            <div class="panel">
+              <div class="reports-filters">
+                <div class="field">
+                  <label for="filter-from">From</label>
+                  <input id="filter-from" type="date" />
+                </div>
+                <div class="field">
+                  <label for="filter-to">To</label>
+                  <input id="filter-to" type="date" />
+                </div>
+                <div class="field">
+                  <label for="filter-company">Company</label>
+                  <input id="filter-company" type="text" placeholder="Company name" />
+                </div>
+                <div class="field">
+                  <label for="filter-pack-from">Pack ID From</label>
+                  <input id="filter-pack-from" type="number" placeholder="Start pack" />
+                </div>
+                <div class="field">
+                  <label for="filter-pack-to">Pack ID To</label>
+                  <input id="filter-pack-to" type="number" placeholder="End pack" />
+                </div>
+                <div class="field narrow">
+                  <label for="reports-rows-per-page">Rows per page</label>
+                  <select id="reports-rows-per-page">
+                    <option value="15">15</option>
+                    <option value="25">25</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                    <option value="200">200</option>
+                  </select>
+                </div>
+                <div class="reports-actions">
+                  <button type="button" id="reports-apply" class="btn btn-primary">Apply</button>
+                  <button type="button" id="reports-download" class="btn btn-save">Download</button>
+                </div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="table-wrap">
+                <table class="data">
+                  <thead>
+                    <tr>
+                      <th>Battery Serial</th>
+                      <th>BMS S.No.</th>
+                      <th>Battery Spec</th>
+                      <th>Cell Spec</th>
+                      <th>Company</th>
+                      <th>Cells</th>
+                      <th>Pack Test Capacity (Ah)</th>
+                      <th>Diff. mAh</th>
+                      <th>Gear No.</th>
+                      <th>Assembled</th>
+                      <th>Tested</th>
+                      <th>Time Taken</th>
+                    </tr>
+                  </thead>
+                  <tbody id="reports-tbody"></tbody>
+                </table>
+              </div>
+              <div class="reports-pagination">
+                <div>Total: <strong id="reports-total">0</strong> packs</div>
+                <div class="reports-page-controls">
+                  <button type="button" id="reports-prev" class="btn btn-save">Prev</button>
+                  <span id="reports-page-label">1 / 1</span>
+                  <button type="button" id="reports-next" class="btn btn-save">Next</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="section-grading" class="section section-hidden">
+            <h1 class="page-title">Grading</h1>
+            <div class="panel">
+              <div class="reports-filters">
+                <div class="field"><label for="grading-from">From</label><input id="grading-from" type="date" /></div>
+                <div class="field"><label for="grading-to">To</label><input id="grading-to" type="date" /></div>
+                <div class="reports-actions"><button type="button" id="grading-apply" class="btn btn-primary">Apply</button></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="table-wrap">
+                <table class="data">
+                  <thead>
+                    <tr>
+                      <th>Test Timestamp</th><th>Cell Barcode</th><th>Measured Capacity (mAh)</th><th>Measured Energy (mWh)</th>
+                      <th>End V (mV)</th><th>End I (mA)</th><th>Open V (mV)</th><th>Ave V (mV)</th>
+                      <th>Test Duration (min)</th><th>Capacity Loss (mAh)</th><th>Discharge Eff (%)</th><th>Loss Rate (%)</th>
+                      <th>Machine</th><th>Operator</th>
+                    </tr>
+                  </thead>
+                  <tbody id="grading-tbody"></tbody>
+                </table>
+              </div>
+              <div class="reports-pagination">
+                <div>Total: <strong id="grading-total">0</strong> <span id="grading-total-label">rows</span></div>
+                <div class="reports-page-controls">
+                  <button type="button" id="grading-prev" class="btn btn-save">Prev</button>
+                  <span id="grading-page-label" data-page="1" data-total-pages="1">1 / 1</span>
+                  <button type="button" id="grading-next" class="btn btn-save">Next</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="section-pack-assembly" class="section section-hidden">
+            <h1 class="page-title">Pack Assembly</h1>
+            <div class="panel">
+              <div class="reports-filters">
+                <div class="field"><label for="assembly-from">From</label><input id="assembly-from" type="date" /></div>
+                <div class="field"><label for="assembly-to">To</label><input id="assembly-to" type="date" /></div>
+                <div class="field"><label for="assembly-search">Search</label><input id="assembly-search" type="text" placeholder="Search barcode / company / spec" /></div>
+                <div class="reports-actions"><button type="button" id="assembly-apply" class="btn btn-primary">Apply</button></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="table-wrap">
+                <table class="data">
+                  <thead>
+                    <tr>
+                      <th>Sr. No.</th><th>Created</th><th>Company</th><th>Battery Barcode</th><th>Battery Spec</th><th>BMS S.No.</th>
+                      <th>Cells Spec</th><th>Cells</th><th>Gear No.</th><th>Machine</th><th>Operator</th>
+                    </tr>
+                  </thead>
+                  <tbody id="assembly-tbody"></tbody>
+                </table>
+              </div>
+              <div class="reports-pagination">
+                <div>Total: <strong id="assembly-total">0</strong> <span id="assembly-total-label">packs</span></div>
+                <div class="reports-page-controls">
+                  <button type="button" id="assembly-prev" class="btn btn-save">Prev</button>
+                  <span id="assembly-page-label" data-page="1" data-total-pages="1">1 / 1</span>
+                  <button type="button" id="assembly-next" class="btn btn-save">Next</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="section-pack-testing" class="section section-hidden">
+            <h1 class="page-title">Pack Testing</h1>
+            <div class="panel">
+              <div class="reports-filters">
+                <div class="field"><label for="packtest-from">From</label><input id="packtest-from" type="date" /></div>
+                <div class="field"><label for="packtest-to">To</label><input id="packtest-to" type="date" /></div>
+                <div class="field"><label for="packtest-serial">Battery Serial</label><input id="packtest-serial" type="text" placeholder="Filter by battery serial" /></div>
+                <div class="reports-actions"><button type="button" id="packtest-apply" class="btn btn-primary">Apply</button></div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="table-wrap">
+                <table class="data">
+                  <thead>
+                    <tr>
+                      <th>Battery Serial</th><th>Step Type</th><th>Step Time</th><th>Start Date</th><th>End Date</th>
+                      <th>Capacity (Ah)</th><th>Energy (Wh)</th><th>Start V</th><th>End V</th><th>Uploaded At</th>
+                    </tr>
+                  </thead>
+                  <tbody id="packtest-tbody"></tbody>
+                </table>
+              </div>
+              <div class="reports-pagination">
+                <div>Total: <strong id="packtest-total">0</strong> <span id="packtest-total-label">records</span></div>
+                <div class="reports-page-controls">
+                  <button type="button" id="packtest-prev" class="btn btn-save">Prev</button>
+                  <span id="packtest-page-label" data-page="1" data-total-pages="1">1 / 1</span>
+                  <button type="button" id="packtest-next" class="btn btn-save">Next</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="section-analytics" class="section section-hidden">
+            <h1 class="page-title">Analytics</h1>
+            <div class="panel placeholder-page"><p>Not Found<br />Coming soon...</p></div>
+          </div>
+          <div id="section-agent-control" class="section section-hidden">
+            <h1 class="page-title">Agent Control</h1>
+            <div class="panel placeholder-page"><p>Not Found<br />Coming soon...</p></div>
+          </div>
+          <div id="section-system-settings" class="section section-hidden">
+            <h1 class="page-title">System Settings</h1>
+            <div class="panel placeholder-page"><p>Not Found<br />Coming soon...</p></div>
+          </div>
+
+          <div id="section-users" class="section">
+            <h1 class="page-title">User Management</h1>
+            <div class="panel">
+              <form id="create-user-form" class="create-row">
+                <div class="field">
+                  <label for="new-username">Username</label>
+                  <input id="new-username" type="text" placeholder="Username" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label for="new-password">Password</label>
+                  <input id="new-password" type="password" placeholder="Password" autocomplete="new-password" />
+                </div>
+                <div class="field narrow">
+                  <label for="new-role">Role</label>
+                  <select id="new-role">
+                    <option value="operator">operator</option>
+                    <option value="admin">admin</option>
+                    <option value="pack_operator">pack_operator</option>
+                    <option value="cell_operator">cell_operator</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Create</button>
+              </form>
+            </div>
+            <div class="panel">
+              <div class="table-wrap">
+                <table class="data" id="users-table">
+                  <thead>
+                    <tr>
+                      <th>Username</th>
+                      <th>Role</th>
+                      <th>Active</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="users-tbody"></tbody>
+                </table>
+              </div>
+              <div class="toolbar-footer">
+                <button type="button" class="btn btn-save" id="save-users">Save</button>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
